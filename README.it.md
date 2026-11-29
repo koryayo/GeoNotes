@@ -10,14 +10,17 @@ versione.
 Il repository pubblico di sviluppo è
 [koryayo/GeoNotes](https://github.com/koryayo/GeoNotes). Il pacchetto è
 preparato per `geonotes:1.0.0`, dichiara Typst 0.15.0 come versione minima e
-non è ancora pubblicato su Typst Universe. Il 29 novembre 2026 la demo completa
-è stata compilata nell'app
-Oleafly: PDF di 16 pagine, compilazione riuscita in 0,7 s e nessun errore
-riportato. Copertina e indice sono stati controllati visivamente; l'indice
-resta su una pagina. La miniatura richiesta per il template e il test
-d'importazione da un progetto indipendente restano da completare. L'indice è
-stato inoltre provato con 16 capitoli e tre livelli: si estende su due pagine,
-conserva l'ordine e i collegamenti, senza modificare il sorgente demo.
+non è ancora pubblicato su Typst Universe: la
+[pull request #6542](https://github.com/typst/packages/pull/6542) è aperta e
+attende la revisione upstream. Il 29 novembre 2026 la demo completa è stata
+compilata in Oleafly: PDF di 16 pagine, compilazione riuscita in 0,7 s e
+nessun errore riportato. Copertina e indice sono stati controllati
+visivamente; l'indice resta su una pagina. Il template inizializzato è stato
+compilato contro una copia locale del pacchetto. La miniatura della copertina
+è stata generata a 2067 × 2924 px. Il test d'importazione da un secondo
+documento indipendente resta da completare. L'indice è stato inoltre provato
+con 16 capitoli e tre livelli: si estende su due pagine, conserva l'ordine e i
+collegamenti, senza modificare il sorgente demo.
 
 ## Anteprima
 
@@ -41,6 +44,7 @@ config.typ       Valori predefiniti
 modules/         Moduli interni
 template/        File iniziale copiato in un nuovo progetto
 examples/        Demo completa e risorse SVG
+thumbnail.png    Miniatura della copertina del template
 ```
 
 ## Importazione in un documento esistente
