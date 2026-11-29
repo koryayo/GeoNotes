@@ -1,0 +1,21 @@
+# Oleafly project state, caches, and compiled output
+.oleafly/
+project.json
+
+# Historical backup snapshot kept locally, not part of the public source
+backup-v2/
+
+# Typst/editor and operating-system artifacts
+*.pdf
+!examples/demo.pdf
+.DS_Store
+Thumbs.db
+
+# Local credentials or environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*

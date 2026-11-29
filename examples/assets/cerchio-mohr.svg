@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300">
+  <rect width="560" height="300" fill="#FFFFFF"/>
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F242B"/>
+    </marker>
+  </defs>
+
+  <!-- Assi -->
+  <line x1="65" y1="255" x2="520" y2="255" stroke="#1F242B" stroke-width="1.6" marker-end="url(#ax)"/>
+  <line x1="90" y1="270" x2="90" y2="24" stroke="#1F242B" stroke-width="1.6" marker-end="url(#ax)"/>
+  <text x="526" y="259" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1F242B">σₙ (MPa)</text>
+  <text x="90" y="16" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1F242B" text-anchor="middle">τ (MPa)</text>
+
+  <!-- Inviluppo di Mohr-Coulomb -->
+  <line x1="90" y1="210" x2="485" y2="52" stroke="#89533D" stroke-width="2.2"/>
+  <text x="360" y="82" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#89533D">Inviluppo: τ = c + σₙ tan φ</text>
+
+  <!-- Coesione c -->
+  <circle cx="90" cy="210" r="3.5" fill="#89533D"/>
+  <text x="80" y="214" font-family="sans-serif" font-size="12" font-weight="bold" fill="#89533D" text-anchor="end">c</text>
+
+  <!-- Cerchio di Mohr (centro 300, 255; raggio 125) -->
+  <path d="M 175 255 A 125 125 0 0 1 425 255" fill="#31566D" fill-opacity="0.09" stroke="#31566D" stroke-width="2.2"/>
+
+  <!-- Punti sigma3, centro, sigma1 -->
+  <circle cx="175" cy="255" r="3.5" fill="#31566D"/>
+  <circle cx="300" cy="255" r="3.5" fill="#707780"/>
+  <circle cx="425" cy="255" r="3.5" fill="#31566D"/>
+  <text x="175" y="274" font-family="sans-serif" font-size="12" font-weight="bold" fill="#31566D" text-anchor="middle">σ₃</text>
+  <text x="300" y="274" font-family="sans-serif" font-size="11" fill="#707780" text-anchor="middle">(σ₁ + σ₃)/2</text>
+  <text x="425" y="274" font-family="sans-serif" font-size="12" font-weight="bold" fill="#31566D" text-anchor="middle">σ₁</text>
+
+  <!-- Punto di tangenza / rottura (angolo 2θ = 60° da orizzontale) -->
+  <line x1="300" y1="255" x2="256" y2="138" stroke="#426747" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <circle cx="256" cy="138" r="4" fill="#426747"/>
+  <text x="242" y="130" font-family="sans-serif" font-size="11" font-weight="bold" fill="#426747" text-anchor="end">Rottura (σₙ*, τ*)</text>
+
+  <!-- Arco angolo 2theta -->
+  <path d="M 335 255 A 35 35 0 0 0 288 222" fill="none" stroke="#665284" stroke-width="1.6"/>
+  <text x="336" y="232" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#665284">2θ</text>
+</svg>

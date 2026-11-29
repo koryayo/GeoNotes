@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="300" height="180">
+  <rect width="300" height="180" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#426747"/>
+    </marker>
+  </defs>
+  <!-- Letto a destra -->
+  <polygon points="155,105 275,105 275,150 135,150" fill="#E9ECEF" stroke="#707780" stroke-width="1.2"/>
+  <polygon points="155,105 275,105 275,130 144,130" fill="#DFE7E0" stroke="#426747" stroke-width="1.2"/>
+  <!-- Tetto rialzato a sinistra -->
+  <polygon points="25,60 175,60 135,150 25,150" fill="#E9ECEF" stroke="#707780" stroke-width="1.2"/>
+  <polygon points="25,60 175,60 164,85 25,85" fill="#DFE7E0" stroke="#426747" stroke-width="1.2"/>
+  <!-- Piano di faglia -->
+  <line x1="185" y1="40" x2="130" y2="162" stroke="#89533D" stroke-width="2.2"/>
+  <line x1="138" y1="108" x2="152" y2="78" stroke="#426747" stroke-width="1.8" marker-end="url(#arr-i)"/>
+  <!-- Sforzo orizzontale sigma1 -->
+  <line x1="25" y1="36" x2="65" y2="36" stroke="#426747" stroke-width="1.8" marker-end="url(#arr-i)"/>
+  <line x1="275" y1="36" x2="235" y2="36" stroke="#426747" stroke-width="1.8" marker-end="url(#arr-i)"/>
+  <text x="78" y="40" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#426747">σ₁</text>
+  <text x="220" y="40" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#426747" text-anchor="end">σ₁</text>
+  <text x="80" y="132" font-family="sans-serif" font-size="10.5" fill="#555C65" text-anchor="middle">Tetto</text>
+  <text x="225" y="144" font-family="sans-serif" font-size="10.5" fill="#555C65" text-anchor="middle">Letto</text>
+</svg>
