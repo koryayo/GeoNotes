@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the user's authoritative package into the versioned repo and publish mirrors."""
+"""Sync the authoritative package into the versioned repo and publish mirrors."""
 from __future__ import annotations
 
 import argparse
@@ -15,6 +15,10 @@ REPO_CURRENT = REPO_PACKAGES / "CURRENT"
 HOME_PACKAGES = Path.home() / ".typst_packages"
 HOME_VERSIONS = HOME_PACKAGES / "local" / "geonotes"
 HOME_CURRENT = HOME_PACKAGES / "CURRENT"
+ROOT_PACKAGE_FILES = {
+    "typst.toml", "lib.typ", "geonotes.typ", "config.typ", "LICENSE",
+    "README.md", "GUIDA_UTENTE.md", "thumbnail.png",
+}
 
 
 def package_source(version: str | None) -> tuple[str, Path, bool]:
@@ -33,24 +37,50 @@ def package_source(version: str | None) -> tuple[str, Path, bool]:
     return selected, source, use_home
 
 
-def files_under(source: Path) -> list[Path]:
-    return sorted(p for p in source.rglob("*") if p.is_file() and p.name != ".DS_Store")
+def files_under(source: Path) -> dict[Path, Path]:
+    return {p.relative_to(source): p for p in source.rglob("*") if p.is_file() and p.name != ".DS_Store"}
 
 
-def sync_or_check(label: str, source: Path, target: Path, check: bool) -> bool:
-    pairs = [(p, target / p.relative_to(source)) for p in files_under(source)]
-    mismatches = [dst for src, dst in pairs if not dst.is_file() or src.read_bytes() != dst.read_bytes()]
+def managed_targets(target: Path, relative_paths: set[Path], root_mirror: bool) -> set[Path]:
+    if not root_mirror:
+        return {p.relative_to(target) for p in target.rglob("*") if p.is_file() and p.name != ".DS_Store"} if target.exists() else set()
+    found: set[Path] = set()
+    if not target.exists():
+        return found
+    for p in target.rglob("*"):
+        if not p.is_file() or p.name == ".DS_Store":
+            continue
+        rel = p.relative_to(target)
+        if rel in ROOT_PACKAGE_FILES or rel.parts[0] in {"modules", "template"}:
+            found.add(rel)
+    return found
+
+
+def sync_or_check(label: str, source: Path, target: Path, check: bool, *, root_mirror: bool = False) -> bool:
+    source_files = files_under(source)
+    source_paths = set(source_files)
+    target_paths = managed_targets(target, source_paths, root_mirror)
+    missing_or_changed = {
+        rel for rel, src in source_files.items()
+        if not (target / rel).is_file() or src.read_bytes() != (target / rel).read_bytes()
+    }
+    stale = target_paths - source_paths
     if check:
-        if mismatches:
-            for path in mismatches:
-                print(f"OUT OF SYNC {label}: {path}")
+        if missing_or_changed or stale:
+            for rel in sorted(missing_or_changed):
+                print(f"OUT OF SYNC {label}: missing or changed {target / rel}")
+            for rel in sorted(stale):
+                print(f"OUT OF SYNC {label}: stale file {target / rel}")
             return False
         print(f"In sync: {label}")
         return True
-    for src, dst in pairs:
+    for rel in stale:
+        (target / rel).unlink()
+    for rel, src in source_files.items():
+        dst = target / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
-    print(f"Synced {len(pairs)} package files to {label}")
+    print(f"Synced {len(source_files)} package files to {label}")
     return True
 
 
@@ -79,7 +109,7 @@ def main() -> int:
     else:
         source = repo_source
 
-    ok = sync_or_check("repository publish mirror", source, ROOT, args.check) and ok
+    ok = sync_or_check("repository publish mirror", source, ROOT, args.check, root_mirror=True) and ok
     if args.project:
         project = args.project.expanduser().resolve()
         if not project.is_dir():

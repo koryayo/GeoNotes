@@ -100,11 +100,15 @@ Then import `@local/geonotes:1.0.0`. On other platforms, use Typst's local packa
 
 The authoring source for this Mac is `~/.typst_packages/local/geonotes/<version>/`; edit `~/.typst_packages/local/geonotes/1.0.0/` for the current version. The repository keeps a versioned snapshot in `.typst_packages/local/geonotes/<version>/`, while its root contains the publish mirror required by Typst Universe.
 
-After editing the home-folder source, synchronize the repository mirror with:
+Finder hides `.typst_packages` because its name starts with a dot. Press **Command–Shift–.** in Finder to show hidden files, then open your home folder and `.typst_packages`.
+
+After each edit, run this from the GeoNotes repository to synchronize the home-folder source, repository snapshot, and Typst Universe publish mirror:
 
 ```sh
 python3 scripts/sync_typst_package.py
 ```
+
+Then commit and push the resulting repository changes to GitHub. The pre-commit hook is a final synchronization safeguard for local Git commits; CI checks the repository snapshot against the publish mirror.
 
 To update an Oleafly project at the same time, pass its project directory:
 
