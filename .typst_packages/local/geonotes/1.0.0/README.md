@@ -98,9 +98,9 @@ Then import `@local/geonotes:1.0.0`. On other platforms, use Typst's local packa
 
 ## Versioned package source
 
-The authoritative source for each GeoNotes release is stored under `.typst_packages/local/geonotes/<version>/`. For the current version, edit `.typst_packages/local/geonotes/1.0.0/` only. The files at the repository root are the publish mirror required by Typst Universe.
+The authoring source for this Mac is `~/.typst_packages/local/geonotes/<version>/`; edit `~/.typst_packages/local/geonotes/1.0.0/` for the current version. The repository keeps a versioned snapshot in `.typst_packages/local/geonotes/<version>/`, while its root contains the publish mirror required by Typst Universe.
 
-After editing the versioned source, synchronize the publish mirror with:
+After editing the home-folder source, synchronize the repository mirror with:
 
 ```sh
 python3 scripts/sync_typst_package.py
@@ -112,7 +112,7 @@ To update an Oleafly project at the same time, pass its project directory:
 python3 scripts/sync_typst_package.py --project /path/to/oleafly-project
 ```
 
-Enable the checked-in hook once in each clone with `git config core.hooksPath .githooks`. After that, every local commit stages the version source and synchronizes the publish mirror automatically. CI checks that the mirror matches the selected version. When starting a new release, copy the current version folder to a new version, update its `typst.toml` and `.typst_packages/CURRENT`, then commit the version source and its synchronized root mirror together.
+Enable the checked-in hook once in each clone with `git config core.hooksPath .githooks`. After that, every local commit copies the home-folder source into the repository snapshot, updates the publish mirror, and stages both. CI checks that the repository snapshot matches the publish mirror; it runs from the checked-in snapshot because GitHub does not have access to your home folder. When starting a new release, copy the current home-folder version to a new version, update its `typst.toml` and `~/.typst_packages/CURRENT`, then commit.
 
 The Italian user guide is in [`GUIDA_UTENTE.md`](GUIDA_UTENTE.md) in each version folder.
 

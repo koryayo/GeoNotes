@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-# Version directories are the canonical source. Stage them and sync the publish mirror.
-git add -A -- .typst_packages
+# ~/.typst_packages is the authoritative source; refresh the repository snapshots first.
 python3 scripts/sync_typst_package.py
+git add -A -- .typst_packages
 git add -- typst.toml lib.typ geonotes.typ config.typ LICENSE README.md GUIDA_UTENTE.md thumbnail.png modules template
