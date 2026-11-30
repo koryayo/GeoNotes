@@ -200,15 +200,18 @@
   )
 
   if etichetta != none {
-    // Registra nome nello state usando l'etichetta fornita via parametro
-    let key = if type(etichetta) == label { str(etichetta) } else { str(etichetta) }
-    if formula-name != none {
+    // L'aggiornamento dello state è un contenuto Typst: va incluso nel flusso
+    // perché i riferimenti successivi possano leggere il nome della formula.
+    let name-update = if formula-name != none {
+      let key = str(etichetta)
       geonotes-formula-names.update(d => {
         d.insert(key, formula-name)
         d
       })
+    } else {
+      []
     }
-    [#wrapped #etichetta]
+    [#name-update #wrapped #etichetta]
   } else {
     wrapped
   }

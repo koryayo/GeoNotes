@@ -12,6 +12,7 @@ disciplines = ["geology", "education"]
 exclude = [
   "/backup-v2/",
   "/.oleafly/",
+  "/.typst_packages/",
   "/CHANGELOG.md",
   "/README.it.md",
   "/examples/",

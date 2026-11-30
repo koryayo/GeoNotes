@@ -96,6 +96,26 @@ To test the package before publication, place its directory in Typst's local pac
 
 Then import `@local/geonotes:1.0.0`. On other platforms, use Typst's local package directory for that system. Compile the template and the demo from the repository root so relative example assets resolve correctly.
 
+## Versioned package source
+
+The authoritative source for each GeoNotes release is stored under `.typst_packages/local/geonotes/<version>/`. For the current version, edit `.typst_packages/local/geonotes/1.0.0/` only. The files at the repository root are the publish mirror required by Typst Universe.
+
+After editing the versioned source, synchronize the publish mirror with:
+
+```sh
+python3 scripts/sync_typst_package.py
+```
+
+To update an Oleafly project at the same time, pass its project directory:
+
+```sh
+python3 scripts/sync_typst_package.py --project /path/to/oleafly-project
+```
+
+The repository's pre-commit hook performs this synchronization automatically before each local Git commit. CI checks that the mirror matches the selected version. When starting a new release, copy the current version folder to a new version, update its `typst.toml` and `.typst_packages/CURRENT`, then commit the version source and its synchronized root mirror together.
+
+The Italian user guide is in [`GUIDA_UTENTE.md`](GUIDA_UTENTE.md) in each version folder.
+
 ## Repository layout
 
 ```text
