@@ -112,7 +112,7 @@ To update an Oleafly project at the same time, pass its project directory:
 python3 scripts/sync_typst_package.py --project /path/to/oleafly-project
 ```
 
-The repository's pre-commit hook performs this synchronization automatically before each local Git commit. CI checks that the mirror matches the selected version. When starting a new release, copy the current version folder to a new version, update its `typst.toml` and `.typst_packages/CURRENT`, then commit the version source and its synchronized root mirror together.
+Enable the checked-in hook once in each clone with `git config core.hooksPath .githooks`. After that, every local commit stages the version source and synchronizes the publish mirror automatically. CI checks that the mirror matches the selected version. When starting a new release, copy the current version folder to a new version, update its `typst.toml` and `.typst_packages/CURRENT`, then commit the version source and its synchronized root mirror together.
 
 The Italian user guide is in [`GUIDA_UTENTE.md`](GUIDA_UTENTE.md) in each version folder.
 
